@@ -15,4 +15,55 @@ Fundamentally the olcPixelGameEngine is designed to support the output of the On
 However, olcPixelGameEngine supports the concept of extensions. These are convenience utilities created from and for the topics discussed on the OneLoneCoder YouTube channel. As these are developed, you can expect to see extensions to handle 2D geometry, 3D geometry, kinematics, collisions and other algorithms which may be useful. but the underlying principle of the olcPixelGameEngine is you can use whatever you prefer in order to create your application.
 
 # How do you use it?
-Include the header file form a source file.
+1. Include the header file "olcPixelGameEngine.h" from a source file
+2. Derive a sub-class from olc::PixelGameEngine
+3. Implement a constructor for your derived class, and name your application
+4. Optionally override the OnUserCreate() function
+5. Override the OnUserUpdate() function
+6. Optionally override the OnUserDestroy() function
+7. Create an instance of your derived class somewhere, typically main()
+8. Call the Construct() function and specify the screen and pixel dimensions
+9. Call the Start() function to, well, start the engine :joy:
+
+### Example olcPixelEngine "Hello World"
+```cpp
+#include "olcSimplePixelEngine.h"
+
+class Example : public olc::PixelGameEngine
+{
+public:
+	ExampleDemo()
+	{
+		sAppName = "Example";
+	}
+
+public:
+	bool OnUserCreate() override
+	{
+		// Called once at the start, so create things here
+		return true;
+	}
+
+	bool OnUserUpdate(float fElapsedTime) override
+	{
+		// called once per frame
+		for (int x = 0; x < ScreenWidth(); x++)
+			for (int y = 0; y < ScreenHeight(); y++)
+				Draw(x, y, olc::Pixel(rand() % 255, rand() % 255, rand()% 255));	
+		return true;
+	}
+};
+
+
+int main()
+{
+	Example demo;
+	if (demo.Construct(256, 240, 4, 4))
+		demo.Start();
+
+	return 0;
+}
+```
+
+
+
