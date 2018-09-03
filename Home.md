@@ -27,7 +27,7 @@ However, olcPixelGameEngine supports the concept of extensions. These are conven
 
 ### Example olcPixelEngine "Hello World"
 ```cpp
-#include "olcSimplePixelEngine.h"
+#include "olcPixelGameEngine.h"
 
 class Example : public olc::PixelGameEngine
 {
