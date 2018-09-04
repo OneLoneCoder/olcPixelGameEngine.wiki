@@ -92,6 +92,7 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 * Support for extensions (tba)
 
 # Documentation
+* [[Getting Started]]
 * [[olc::Pixel]]
 * [[olc::Sprite]]
 * [[olc::PixelGameEngine]]
