@@ -32,7 +32,7 @@ However, olcPixelGameEngine supports the concept of extensions. These are conven
 class Example : public olc::PixelGameEngine
 {
 public:
-	ExampleDemo()
+	Example()
 	{
 		sAppName = "Example";
 	}
@@ -64,6 +64,34 @@ int main()
 	return 0;
 }
 ```
+
+# Am you allowed to use it?
+YES! It is released under the OLC-3 license. This is very similar to the BSD license, but there are two slight changes. You must credit OneLoneCoder in a visible way, in both source code and binary form, so if your application makes use of this code, somewhere in there it must display that you have used it. Javidx9 makes these tools with the intention that they are fun and educational, and does so for no profit at all. So far the OneLoneCoder initiative has inspired and helped hundreds of programmers. Its important that derivative works reflect, and frankly advertise that this initiative exists.
+
+# Features
+* Customisable Pixel size
+* Customisable Screen size
+* Full 32-Bit Colour
+* Optimised drawing routines
+  * Points
+  * Lines
+  * Circles
+  * Filled shapes
+  * Sprites
+* Uses PNG assets
+* Supports Windows & Linux
+* Compiles in Unicode / ASCII modes
+* Requires minimal dependencies
+  * OpenGL 1.0
+  * X11
+  * libpng
+* Keyboard input
+* Mouse input
+* Single file solution
+
+
+
+
 
 
 
