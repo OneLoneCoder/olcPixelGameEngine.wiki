@@ -72,6 +72,7 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 * Customisable Pixel size
 * Customisable Screen size
 * Full 32-Bit Colour
+* Alpha Blending Transparency
 * Optimised drawing routines
   * Points
   * Lines
@@ -88,6 +89,15 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 * Keyboard input
 * Mouse input
 * Single file solution
+* Support for extensions (tba)
+
+# Documentation
+* [[olc::Pixel]]
+* [[olc::Sprite]]
+* [[olc::PixelGameEngine]]
+* [[Compiling with Visual Studio]]
+* [[Compiling with Code::Blocks]]
+* [[Compiling with Linux]]
 
 
 
