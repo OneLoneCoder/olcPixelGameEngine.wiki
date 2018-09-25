@@ -5,46 +5,38 @@ Sprites can also be created without any content, i.e. they are just blank images
 Sprites are defined with top left being (0,0) and bottom right being (width, height). Once a sprite is created it cannot be resized. It is recommended to create sprites on the heap to ensure the required libraries are loaded to handle PNG image formats.
 
 ## Fields:
-```cpp
-int32_t olc::Sprite::width
-- Width of Sprite in olc::Pixels
+### int32_t olc::Sprite::width
+Width of Sprite in [[olc::Pixel]]s
 
-int32_t olc::Sprite::height
-- Height of Sprite in olc::Pixels
-```
+### int32_t olc::Sprite::height
+Height of Sprite in [[olc::Pixel]]s
+
 
 ## Methods:
-```cpp
-olc::Sprite::Sprite()
-- Default constructor
 
-olc::Sprite::Sprite(std::string sImageFile)
-- Constructor that loads a Portable Network Graphics file specified by sImageFile. If the image file is invalid
-  the sprite is dimensionless.
+### olc::Sprite::Sprite()
+Default constructor
 
-olc::Sprite::Sprite(int32_t w, int32_t h)
-- Constructor that creates a blank Sprite with w by h olc::Pixels, defaulted to olc::BLACK
+### olc::Sprite::Sprite(std::string sImageFile)
+Constructor that loads a Portable Network Graphics file specified by sImageFile. If the image file is invalid the sprite is dimensionless.
+
+### olc::Sprite::Sprite(int32_t w, int32_t h)
+Constructor that creates a blank Sprite with w by h olc::Pixels, defaulted to olc::BLACK
  
-olc::Sprite::~Sprite()
-- Default destructor clears memory allocated by the Sprite's constructor
+### olc::Sprite::~Sprite()
+Default destructor clears memory allocated by the Sprite's constructor
 
-olc::rcode olc::Sprite::LoadFromFile(std::string sImageFile)
-- Loads a Portable Network Graphics file specified by sImageFile into the Sprite. If the image file is invalid
-  the sprite is cleared and olc::FAIL is returned. If the Sprite already contained data it is erased. On a
-  successful load, this function returns olc::OK
+### olc::rcode olc::Sprite::LoadFromFile(std::string sImageFile)
+Loads a Portable Network Graphics file specified by sImageFile into the Sprite. If the image file is invalid the sprite is cleared and olc::FAIL is returned. If the Sprite already contained data it is erased. On a successful load, this function returns olc::OK
 
-olc::Pixel olc::Sprite::GetPixel(int32_t x, int32_t y)
-- Get a copy of the olc::Pixel at location (x, y) within the Sprite. If the location lies outside of the boundary
-  of the sprite, a olc::BLANK Pixel is returned
+### [[olc::Pixel]] olc::Sprite::GetPixel(int32_t x, int32_t y)
+Get a copy of the olc::Pixel at location (x, y) within the Sprite. If the location lies outside of the boundary of the sprite, a olc::BLANK Pixel is returned
 
-void olc::Sprite::SetPixel(int32_t x, int32_t y, Pixel p)
-- Replaces the olc::Pixel at location (x, y) with that specified by p. If the location lies outside of the boundary
-  of the sprite, no pixels are set
+### void olc::Sprite::SetPixel(int32_t x, int32_t y, Pixel p)
+Replaces the olc::Pixel at location (x, y) with that specified by p. If the location lies outside of the boundary of the sprite, no pixels are set
 
-olc::Pixel olc::Sprite::Sample(float x, float y)
-- Returns an equivalent pixel for the location specified by the normalised coordinate (x, y). The sample location
-  must lie within the boundary of 0 >= x < 1.0f and 0 >= y < 1.0f. No sampling filter is applied, following a 
-  nearest neighbour protocol
+### [[olc::Pixel]] olc::Sprite::Sample(float x, float y)
+Returns an equivalent pixel for the location specified by the normalised coordinate (x, y). The sample location must lie within the boundary of 0 >= x < 1.0f and 0 >= y < 1.0f. No sampling filter is applied, following a nearest neighbour protocol
 
-olc::Pixel* olc::Sprite::GetData()
-- Returns a raw pointer to the memory buffer underlying the Sprite
+### [[olc::Pixel]]* olc::Sprite::GetData()
+Returns a raw pointer to the memory buffer underlying the Sprite
