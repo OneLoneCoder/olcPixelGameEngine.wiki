@@ -149,15 +149,41 @@ This function allows you to specify a C++ Lambda function to calculate the blend
 Returns the current [[olc::Pixel::Mode]] in effect.
 
 ## Drawing Routines
+The following routines provide simple and convenient drawing utilities to PixelGameEngine. Where the drawing occurs is determined by the current Draw Target in effect.
+
 ### void Clear([[olc::Pixel]] p)
+Quickly sets the entire current draw target to [[olc::Pixel]] **p**.
+
 ### virtual bool Draw(int32_t x, int32_t y, [[olc::Pixel]] p = olc::WHITE)
+Draws a single [[olc::Pixel]] **p** at the location (**x**, **y**).
+
 ### void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, [[olc::Pixel]] p = olc::WHITE)
+Draws a one pixel wide line, defined by **p** from (**x1**, **y1**) to (**x2**, **y2**).
+
 ### void DrawCircle(int32_t x, int32_t y, int32_t radius, [[olc::Pixel]] p = olc::WHITE)
+Draws a one pixel wide circle, centered on (**x**, **y**), with a **radius**. The pixel is defined by **p**.
+
 ### void FillCircle(int32_t x, int32_t y, int32_t radius, [[olc::Pixel]] p = olc::WHITE)
+Fills a circle, centered on (**x**, **y**), with a **radius**. The pixel is defined by **p**.
+
 ### void DrawRect(int32_t x, int32_t y, int32_t w, int32_t h, [[olc::Pixel]] p = olc::WHITE)
+Draws a one pixel wide rectangle from (**x**, **y**) to (**x + w**, **y + h**) with a pixel defined by **p**.
+
 ### void FillRect(int32_t x, int32_t y, int32_t w, int32_t h, [[olc::Pixel]] p = olc::WHITE)
+Fills a rectangle from (**x**, **y**) to (**x + w**, **y + h**) with a pixel defined by **p**.
+
 ### void DrawTriangle(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t x3, int32_t y3, [[olc::Pixel]] p = olc::WHITE)
+Draws a one pixel wide triangle defined by three points (**x1**, **y1**), (**x2**, **y2**) and (**x3**, **y3**). The pixel is defined by **p**.
+
 ### void FillTriangle(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t x3, int32_t y3, [[olc::Pixel]] p = olc::WHITE)
+Fills a triangle defined by three points (**x1**, **y1**), (**x2**, **y2**) and (**x3**, **y3**). The pixel is defined by **p**.
+
 ### void DrawSprite(int32_t x, int32_t y, [[olc::Sprite]] *sprite, uint32_t scale = 1)
+Draws an entire [[olc::Sprite]] **sprite** at location (**x**, **y**). An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc.
+
 ### void DrawPartialSprite(int32_t x, int32_t y, [[olc::Sprite]] *sprite, int32_t ox, int32_t oy, int32_t w, int32_t h, uint32_t scale = 1)
+Draws a region of an [[olc::Sprite]] **sprite** at location (**x**, **y**). An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc. The source [[olc::Sprite]] region is defined as being (**ox**, **oy**) to (**ox + w**, **oy + h**).
+
+
 ### void DrawString(int32_t x, int32_t y, std::string sText, [[olc::Pixel]] col = olc::WHITE, uint32_t scale = 1)
+Draws a text string **sText** at location (**x**, **y**) with a [[olc::Pixel]] defined by **col**. An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc. Text strings may contain newline character '\n' to draw multi-line text. The PixelGameEngine has a built in monospace font, where each character is 8 x 8 pixels. Drawing a string will temporarily set the pixel blending mode to MASK, but will revert to previous mode when drawing has completed.
