@@ -53,8 +53,30 @@ public:
 ### virtual bool OnUserCreate()
 If the engine successfully starts, this function is called before the main game loop begins. It gives you the opportunity to load resources. You can still load resources later but this is a convenient place to do so. If you return false form this function, the PixelGameEngine will stop (and Start() will return), so its important to return true to keep the PixelGameEngine running. Note: this function is called from the thread that runs the game loop, so memory/context/thread sensitive operations performed here, persist into the main game loop. For example, if you need to interact with hardware, this would be an ideal place to establish communication with it.
 
+```cpp
+bool OnUserCreate() override
+{
+        Ball.x = 50.0f;
+        Ball.y = 50.0f;
+        Ball.speed = 10.0f;
+	return true;
+}
+```
 ### virtual bool OnUserUpdate(float fElapsedTime)
 This is the core PixelGameEngine function. It is called once per "frame" in your application. Here is where you would perform your game updates and drawing operations. the parameter **fElapsedTime** represents the time elapsed in seconds since the last time this function was called. This value can be used to accommodate fluctuations in resource availability and duration of this function. For example, consider moving a ball across the screen with a constant "apparent" speed. Simply moving the ball N pixels each frame will work, but will not look consistent. Since Distance (m) = Speed (m/s) * Time (s), we can deduce that the number of pixels required to move varies based on time.
+
+```cpp
+bool OnUserUpdate(float fElapsedTime) override
+{
+        // Integrate Ball position with respect to time
+        Ball.x += Ball.speed * fElapsedTime;
+        Ball.y += Ball.speed * fElapsedTime;
+      
+        // Draw Ball
+        ...
+	return true;
+}
+```
 
 When you wish to exit the PixelGameEngine (from perhaps an in-game menu), you can return false from this function, otherwise return true to keep the engine running.
 
