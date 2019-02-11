@@ -87,25 +87,66 @@ This method is mostly optional, but is called when the user closes the PixelGame
 The PixelGameEngine presents easy to use methods to access the state of the keyboard and mouse for the current frame. There is no such thing as an event in PixelGameEngine, instead for a specific button you can determine if it was held down, pressed or released for that frame. Events therefore are actions triggered based on the state of these flags. Buttons return a [[olc::HWButton]] object that contains these flags.
 
 ### [[olc::HWButton]] GetKey([[olc::Key]] k)
-Returns the state of a specific key **k**. PixelGameEngine provides convenience constants to access specific keys. These are listed here [[olc::Key]]
+Returns the state of a specific key **k**. PixelGameEngine provides convenience constants to access specific keys. These are listed here [[olc::Key]].
 ### [[olc::HWButton]] GetMouse(uint32_t b)
+In a similar way to keyboard input, mouse buttons can be assessed for state. Convention dictates that left click is 0, right click is 1 and middle click is 2. Support for up to 5 mouse buttons is provided. The index of the mouse button should be bassed through the **b** argument.
+NOTE: At this time, there is no support for Mouse Wheel behaviour.
 ### int32_t GetMouseX()
+Returns the mouse's X location (i.e. columns) at the start of the frame in [[olc::Pixel]]s, with top left corner of display representing (0, 0) and bottom right determined by (ScreenWidth()-1, ScreenHeight()-1).
 ### int32_t GetMouseY()
+Returns the mouse's Y location (i.e. rows) at the start of the frame in [[olc::Pixel]]s, with top left corner of display representing (0, 0) and bottom right determined by (ScreenWidth()-1, ScreenHeight()-1).
+### bool IsFocused()
+Returns true if the PixelGameEngine window is currently in focus of the operating system. The PixelGameEngine does not respond to system events, it simply analyses the state of peripherals, this means input is still accepted when the window does not have focus, so erroneous and unwanted input can be filtered by checking if the PixelGameEngine is in focus first.
 
+```cpp
+if (IsFocused())
+{
+        if(GetKey(olc::Key::UP).bPressed)
+        {
+                // Respond to "event" of up direction key being pressed down
+        }
+}
+```
 ## Environment 
 ### int32_t ScreenWidth()
+Return the width of the display in [[olc::Pixel]]s.
+
 ### int32_t ScreenHeight()
-### int32_t GetDrawTargetWidth()
-### int32_t GetDrawTargetHeight()
-### [[olc::Sprite]]* GetDrawTarget()
+Return the height of the display in [[olc::Pixel]]s.
+
 ### void SetDrawTarget([[olc::Sprite]] *target)
+Sets the target [[olc::Sprite]] for all subsequent draw functions. By default the PixelGameEngine is set up with an [[olc::Sprite]] the size of which is determined by the arguments passed into the ConstructConsole() function. Fundamentally the final display is in fact an [[olc::Sprite]]. Setting **target** to nullptr will divert all draw calls to the final display. You can divert drawing functions to any [[olc::Sprite]], for example, rendering things off-screen and then compositing the final scene.
+
+### int32_t GetDrawTargetWidth()
+Returns the width of the currently selected draw target in [[olc::Pixel]]s.
+
+### int32_t GetDrawTargetHeight()
+Returns the height of the currently selected draw target in [[olc::Pixel]]s.
+
+### [[olc::Sprite]]* GetDrawTarget()
+Returns a pointer to the currently selected [[olc::Sprite]] which receives draw calls.
+
 ### void SetSubPixelOffset(float ox, float oy)
+EXPERIMENTAL, CAUTION! This function "shifts" [[olc::Pixel]]s by a fractional amount of a single [[olc::Pixel]]. **ox** and **oy** are normalised to the dimensions of a single [[olc::Pixel]] This shift occurs in screen pixels and is applied to all drawing routines. Since high definition displays became common, seeing things move in large pixel sized steps can be jarring. In some situations this jarring can be mitigated by also offsetting the pixels in coordination with the direction of movement.
 		
 ## Blending Routines		
+Drawing in the PixelGameEngine is effectively painting colours at specific locations. However, PIxelGameEngine offers different blending modes that enable transparency and other effects.
+
 ### void SetPixelBlend(float fBlend)
+If an alpha blending pixel mode is in effect, the overall transparency (alpha component) of subsequent draw calls can be set. If **fBlend** == 1.0f, then no transparency is applied, if **fBlend** == 0.0f then subsequent draw calls will not be visible.
+
 ### void SetPixelMode([[olc::Pixel::Mode]] m)
+Sets the current blending mode for all subsequent draw calls. **m** ([[olc::Pixel::Mode]]) is one of the following constants:
+* NORMAL - No blending effects are used, this is the fastest, and is the default.
+* MASK - If the alpha component contains anything other than 1.0f (255) the pixel is not drawn. 
+* ALPHA - Full alpha blending is applied per pixel enabling varying degrees of translucency. This does affect performance so use only when required.
+* CUSTOM - See Below.
+
 ### void SetPixelMode(std::function<olc::Pixel(const int x, const int y, const [[olc::Pixel]]& pSource, const [[olc::Pixel]]& pDest)> pixelMode)
+This function allows you to specify a C++ Lambda function to calculate the blending between two pixels, therefore opening up the possibility for all sorts of effects. This lambda function should return the final calculated pixel. You are provided with the current location of the pixel drawing, the specified pixel to draw, and the pixel that already exists in the target location.
+
 ### [[olc::Pixel::Mode]] GetPixelMode()
+Returns the current [[olc::Pixel::Mode]] in effect.
 
 ## Drawing Routines
 ### void Clear([[olc::Pixel]] p)
