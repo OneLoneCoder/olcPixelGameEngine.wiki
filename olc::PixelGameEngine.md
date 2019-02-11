@@ -84,7 +84,10 @@ When you wish to exit the PixelGameEngine (from perhaps an in-game menu), you ca
 This method is mostly optional, but is called when the user closes the PixelGameEngine window, giving you the opportunity to unload resources, disconnect from hardware and be an all round tidy programmer. You can veto the closing action by returning false. This will stop the PixelGameEngine from closing, otherwise, return true to allow the application to exit gracefully. Note: In many javidx9 videos you do not see this function being used. Closing the window will in turn exit the process, thus clearing up any trivially allocated memory automatically. However be cautious if you are doing more sophisticated things with memory or connected devices.
 
 ## User Input
+The PixelGameEngine presents easy to use methods to access the state of the keyboard and mouse for the current frame. There is no such thing as an event in PixelGameEngine, instead for a specific button you can determine if it was held down, pressed or released for that frame. Events therefore are actions triggered based on the state of these flags. Buttons return a [[olc::HWButton]] object that contains these flags.
+
 ### [[olc::HWButton]] GetKey([[olc::Key]] k)
+Returns the state of a specific key **k**. PixelGameEngine provides convenience constants to access specific keys. These are listed here [[olc::Key]]
 ### [[olc::HWButton]] GetMouse(uint32_t b)
 ### int32_t GetMouseX()
 ### int32_t GetMouseY()
