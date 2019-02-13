@@ -1,4 +1,13 @@
 ## Setting Up
+To use simply include the "olcPixelGameEngine.h" header file. You will also need to define OLC_PGE_APPLICATION before inclusion. Since PixelGameEngine is a single header solution, it only requires one implementation, which is enabled with this OLC_PGE_APPLICATION flag defined. In most javidx9 videos the code presented is a single file, and so the flag is defined before the inclusion as shown below. This will work with similar simple applications.
+
+```cpp
+#define OLC_PGE_APPLICATION
+#include "olcPixelGameEngine.h"
+```
+
+If your solution contains multiple ".cpp" files, with several inclusions of "olcPixelGameEngine.h" you need to understand where to define OLC_PGE_APPLICATION. A common and simple solution is to create a standalone "olcPixelGameEngine.cpp" file which has the above code contained within and nothing else. Include this new cpp file in your build as usual, and just reference "olcPixelGameEngine.h" as appropriate.
+
 ### [[olc::rcode]] Construct(uint32_t screen_w, uint32_t screen_h, uint32_t pixel_w, uint32_t pixel_h)
 Construct a PixelGameEngine window which is **screen_w** x **screen_h** [[olc::Pixel]]s in size. Each [[olc::Pixel]] is defined a being **pixel_w** x **pixel_h** "screen pixels", i.e those native to your monitor. Therefore you can calculate the size of your window in "screen pixels" as being (**screen_w** * **pixel_w**) x (**screen_h** * **pixel_h**). This function will internally prepare the PixelGameEngine for starting. If it can't do this it will return olc::FAIL, otherwise olc::OK.
 
@@ -6,6 +15,12 @@ Construct a PixelGameEngine window which is **screen_w** x **screen_h** [[olc::P
 Starts the prepared PixelGameEngine. This will create the window, and create a context for internal rendering, then start the main game engine thread. This function will block until it returns. If the PixelGameEngine ran succesfully it will return olc::OK. If for any reason it could not start, for example inadequate resources, it will return olc::FAIL.
 
 ```cpp
+
+class Example : public olc::PixelGameEngine // Note olc::PixelGameEngine is inherited from
+{
+
+};
+
 int main()
 {
 	Example demo;
