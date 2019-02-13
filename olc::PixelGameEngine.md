@@ -114,6 +114,8 @@ Return the width of the display in [[olc::Pixel]]s.
 ### int32_t ScreenHeight()
 Return the height of the display in [[olc::Pixel]]s.
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing1.png)
+
 ### void SetDrawTarget([[olc::Sprite]] *target)
 Sets the target [[olc::Sprite]] for all subsequent draw functions. By default the PixelGameEngine is set up with an [[olc::Sprite]] the size of which is determined by the arguments passed into the ConstructConsole() function. Fundamentally the final display is in fact an [[olc::Sprite]]. Setting **target** to nullptr will divert all draw calls to the final display. You can divert drawing functions to any [[olc::Sprite]], for example, rendering things off-screen and then compositing the final scene.
 
@@ -157,33 +159,58 @@ Quickly sets the entire current draw target to [[olc::Pixel]] **p**.
 ### virtual bool Draw(int32_t x, int32_t y, [[olc::Pixel]] p = olc::WHITE)
 Draws a single [[olc::Pixel]] **p** at the location (**x**, **y**).
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing9.png)
+
 ### void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, [[olc::Pixel]] p = olc::WHITE)
 Draws a one pixel wide line, defined by **p** from (**x1**, **y1**) to (**x2**, **y2**).
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing2.png)
 
 ### void DrawCircle(int32_t x, int32_t y, int32_t radius, [[olc::Pixel]] p = olc::WHITE)
 Draws a one pixel wide circle, centered on (**x**, **y**), with a **radius**. The pixel is defined by **p**.
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing3.png)
+
 ### void FillCircle(int32_t x, int32_t y, int32_t radius, [[olc::Pixel]] p = olc::WHITE)
 Fills a circle, centered on (**x**, **y**), with a **radius**. The pixel is defined by **p**.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing4.png)
 
 ### void DrawRect(int32_t x, int32_t y, int32_t w, int32_t h, [[olc::Pixel]] p = olc::WHITE)
 Draws a one pixel wide rectangle from (**x**, **y**) to (**x + w**, **y + h**) with a pixel defined by **p**.
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing5.png)
+
 ### void FillRect(int32_t x, int32_t y, int32_t w, int32_t h, [[olc::Pixel]] p = olc::WHITE)
 Fills a rectangle from (**x**, **y**) to (**x + w**, **y + h**) with a pixel defined by **p**.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing6.png)
 
 ### void DrawTriangle(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t x3, int32_t y3, [[olc::Pixel]] p = olc::WHITE)
 Draws a one pixel wide triangle defined by three points (**x1**, **y1**), (**x2**, **y2**) and (**x3**, **y3**). The pixel is defined by **p**.
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing7.png)
+
 ### void FillTriangle(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t x3, int32_t y3, [[olc::Pixel]] p = olc::WHITE)
 Fills a triangle defined by three points (**x1**, **y1**), (**x2**, **y2**) and (**x3**, **y3**). The pixel is defined by **p**.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing8.png)
 
 ### void DrawSprite(int32_t x, int32_t y, [[olc::Sprite]] *sprite, uint32_t scale = 1)
 Draws an entire [[olc::Sprite]] **sprite** at location (**x**, **y**). An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc.
 
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing10.png)
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing11.png)
+
 ### void DrawPartialSprite(int32_t x, int32_t y, [[olc::Sprite]] *sprite, int32_t ox, int32_t oy, int32_t w, int32_t h, uint32_t scale = 1)
 Draws a region of an [[olc::Sprite]] **sprite** at location (**x**, **y**). An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc. The source [[olc::Sprite]] region is defined as being (**ox**, **oy**) to (**ox + w**, **oy + h**).
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing12.png)
 
 
 ### void DrawString(int32_t x, int32_t y, std::string sText, [[olc::Pixel]] col = olc::WHITE, uint32_t scale = 1)
 Draws a text string **sText** at location (**x**, **y**) with a [[olc::Pixel]] defined by **col**. An optional integer scaling **scale** can be applied to increase the sprite size, where 2 doubles it, 3 triples it etc. Text strings may contain newline character '\n' to draw multi-line text. The PixelGameEngine has a built in monospace font, where each character is 8 x 8 pixels. Drawing a string will temporarily set the pixel blending mode to MASK, but will revert to previous mode when drawing has completed.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/Drawing13.png)
+
