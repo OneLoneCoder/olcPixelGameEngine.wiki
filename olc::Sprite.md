@@ -4,6 +4,8 @@ Sprites can also be created without any content, i.e. they are just blank images
 
 Sprites are defined with top left being (0,0) and bottom right being (width, height). Once a sprite is created it cannot be resized. It is recommended to create sprites on the heap to ensure the required libraries are loaded to handle PNG image formats.
 
+**NOTE! Currently on Windows [[olc::Sprite]]s cannot be constructed in the constructor of any [[olc::PixelGameEngine]] derived class. The GDI Subsystem for loading PNG files needs to start before sprites can be loaded, so its important to only load sprites during or after OnUserCreate(). This restriction does not apply to other OS, but keep it in mind if you want your program to remain cross platform.**
+
 ## Fields:
 ### int32_t olc::Sprite::width
 Width of Sprite in [[olc::Pixel]]s
