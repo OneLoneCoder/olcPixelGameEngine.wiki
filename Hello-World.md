@@ -1,6 +1,6 @@
 ### Example olcPixelEngine "Hello World"
 
-The code below is a starting "skeleton" for all olc::PixelGameEngine applications. It produces a colourful noisy sequence of pixels.
+The code below is a starting "skeleton" for all olc::PixelGameEngine applications. It produces a colourful noisy sequence of pixels. The PGE is constructed as being a 256x240 display, where each PGE pixel is 4x4 screen pixels (providing the application is not resized - if it is, then the aspect ratio will be maintained).
 
 ```cpp
 #define OLC_PGE_APPLICATION
