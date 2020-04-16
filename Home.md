@@ -1,4 +1,7 @@
 # Quick Shortcuts
+
+**NOTE: olc::PixelGameEngine 2.0 was released recently, thus this documentation is being compiled, and therefore not completed. However, the engine is intuitively easy to use, and there are plenty of examples in the main repo.**
+
 * Getting Started
   * [[Overview]]
   * [[olc::PixelGameEngine 1.xx]]
@@ -6,13 +9,22 @@
   * [[System Requirements]]
   * [[Licencing]]
   * [[Hello World]]
+  * [[Multiple File Projects]]
+* Learn By Example
+  1. [[Drawing Pixels]]
+  2. [[User Input]]
+  3. [[Managing Time]]
+  4. [[Sprites]]
+  5. [[Decals]]
+  6. [[Layers]]
+  7. [[Resource Packs]]
 * Core Classes
-  * [[olc::PixelGameEngine]]
-  * [[olc::Pixel]]
-  * [[olc::Sprite]]
-  * [[olc::Decal]]
-  * [[olc::ResourcePack]]
-  * [[olc::vf2d]] (and olc::vi2d)
+  * [[olc::PixelGameEngine]] - The primary engine functions and drawing routines
+  * [[olc::Pixel]] - A single representation of colour
+  * [[olc::Sprite]] - A rectangular array of [[olc::Pixel]]s, forming an image
+  * [[olc::Decal]] - A GPU accelerated wrapper for an [[olc::Sprite]]
+  * [[olc::ResourcePack]] - An optional, lightweight, scrambled, virtual file system for packaging assets
+  * [[olc::vf2d]] (and olc::vi2d) - A built in 2D Vector type
 * Platform Specific Usage
   * [[Compiling with Visual Studio]]
   * [[Compiling with Code::Blocks]]
