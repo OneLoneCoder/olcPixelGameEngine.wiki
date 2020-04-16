@@ -100,6 +100,7 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
   * [[olc::Sprite]]
   * [[olc::Decal]]
   * [[olc::ResourcePack]]
+  * [[olc::vf2d]] (and olc::vi2d)
 * Platform Specific Usage
   * [[Compiling with Visual Studio]]
   * [[Compiling with Code::Blocks]]
