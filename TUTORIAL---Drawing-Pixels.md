@@ -97,3 +97,88 @@ Well that looks ok! But lets just observe the frame rate. You may have notice it
 
 Just something to be aware of. Non Visual Studio compilers may require specific flags setting to achieve the same result, so consult the manual for the tools you are using.
 
+It's time to add a bat and a ball. The bat can only move horizontally along the bottom of the screen, so I only need to store the x-coordinate. I feel in the future, I may want the bat to change width (larger bats make it easier, smaller bats make it harder, to hit the ball). So I'll add to the BreakOut class two private variables:
+
+```cpp
+class BreakOut : public olc::PixelGameEngine
+{
+public:
+	BreakOut()
+	{
+		sAppName = "TUTORIAL - BreakOut Clone";
+	}
+
+private:
+	float fBatPos = 20.0f;
+	float fBatWidth = 40.0f;
+
+public:
+	bool OnUserCreate() override
+	{
+		return true;
+	}
+```
+
+I want to draw the bat as a rectangle. I can either draw a rectangular outline only using the DrawRect() function, or draw a filled in rectangle using the FillRect() function. The parameters for either function are the same.
+
+```cpp
+bool OnUserUpdate(float fElapsedTime) override
+{
+	// Erase previous frame
+	Clear(olc::DARK_BLUE);
+
+	// Draw Boundary
+	DrawLine(10, 10, ScreenWidth() - 10, 10, olc::YELLOW);
+	DrawLine(10, 10, 10, ScreenHeight() - 10, olc::YELLOW);
+	DrawLine(ScreenWidth() - 10, 10, ScreenWidth() - 10, ScreenHeight() - 10, olc::YELLOW);
+
+	// Draw Bat
+	FillRect(int(fBatPos), ScreenHeight() - 20, int(fBatWidth), 10, olc::GREEN);
+	return true;
+}
+```
+
+The first two parameters specify the (x, y) position of the top left of the rectangle. The second two parameters specify the width and height (w, h) of the rectangle. Note, that my bat position and width are stored as floating point types, and we'll see why in the next tutorial. The drawing functions expect integer type arguments. If you can live with a few warnings you can use the floating point variables directly, but to keep the compiler happy I've cast the floating point types to integer types. Also notice that I've used ScreenHeight() again to position the bat along the bottom of the screen.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_005.png)
+
+We've a boundary, a bat, it's time to add a ball. Since the ball is going to move in two dimensions around the screen, i'm going to represent its position with the [[olc::vf2d]] vector type.
+
+```cpp
+private:
+	float fBatPos = 20.0f;
+	float fBatWidth = 40.0f;
+
+	olc::vf2d vBall = { 200.0f, 200.0f };
+
+public:
+	bool OnUserCreate() override
+```
+
+Here, I create the variable vBall and initialise its position to (200,200). To draw the ball, I'm going to use either the DrawCircle() or FillCircle() function. Like the rectangle functions, the parameters are the same for either.
+
+```cpp
+bool OnUserUpdate(float fElapsedTime) override
+{
+	// Erase previous frame
+	Clear(olc::DARK_BLUE);
+
+	// Draw Boundary
+	DrawLine(10, 10, ScreenWidth() - 10, 10, olc::YELLOW);
+	DrawLine(10, 10, 10, ScreenHeight() - 10, olc::YELLOW);
+	DrawLine(ScreenWidth() - 10, 10, ScreenWidth() - 10, ScreenHeight() - 10, olc::YELLOW);
+
+	// Draw Bat
+	FillRect(int(fBatPos), ScreenHeight() - 20, int(fBatWidth), 10, olc::GREEN);
+
+	// Draw Ball
+	FillCircle(vBall, 5, olc::CYAN);
+	return true;
+}
+```
+
+Here I've specified that a filled in circle is draw with its center at vBall, with a radius of 5 pixels, and coloured it with cyan.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_006.png)
+
+At this point I encourage you to experiment with drawing different shapes. You can draw individual pixels, lines, circles, rectangles and triangles, either just the outline or filled in, in any colour you want. In the next tutorial, we'll add movement to the bat and the ball.
