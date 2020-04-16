@@ -1,5 +1,11 @@
 # Quick Shortcuts
-* [[Getting Started]]
+* Getting Started
+  * [[Overview]]
+  * [[olc::PixelGameEngine 1.xx]]
+  * [[olc::PixelGameEngine 2.xx]]
+  * [[System Requirements]]
+  * [[Licencing]]
+  * [[Hello World]]
 * Core Classes
   * [[olc::PixelGameEngine]]
   * [[olc::Pixel]]
