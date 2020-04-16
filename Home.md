@@ -94,16 +94,16 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 
 # Documentation
 * [[Getting Started]]
-* Core Engine
+* Core Classes
   * [[olc::Pixel]]
   * [[olc::Sprite]]
+  * [[olc::Decal]]
   * [[olc::PixelGameEngine]]
-* Extensions
-  * [[olc::GFX2D]]
-* Platform Specific
+* Platform Specific Usage
   * [[Compiling with Visual Studio]]
   * [[Compiling with Code::Blocks]]
-  * [[Compiling with Linux]]
+  * [[Compiling on Linux]]
+  * [[Compiling on Mac]]
 
 
 
