@@ -17,8 +17,11 @@ olc::Pixel p(100,200,150);
 olc::Pixel p(100,200,150,255);
 
 // Set via HEX
-olc::Pixel p;
+olc::Pixel p(0xFF96C864);
 p.n = 0xFF96C864 // Note order is ABGR
+
+// Set Via Float
+olc::Pixel p = olc::PixelF(0.1f, 0.2f, 0.3f, 1.0f);
 ```
 
 A variety of convenience constants have been created:
