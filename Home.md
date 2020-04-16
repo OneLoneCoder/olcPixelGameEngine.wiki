@@ -85,8 +85,8 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 * Compiles in Unicode / ASCII modes
 * Requires minimal dependencies
   * OpenGL 1.0
-  * X11
-  * libpng
+  * X11 (Linux)
+  * libpng (Linux)
 * Keyboard input
 * Mouse input
 * Single file solution
@@ -95,10 +95,11 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 # Documentation
 * [[Getting Started]]
 * Core Classes
+  * [[olc::PixelGameEngine]]
   * [[olc::Pixel]]
   * [[olc::Sprite]]
   * [[olc::Decal]]
-  * [[olc::PixelGameEngine]]
+  * [[olc::ResourcePack]]
 * Platform Specific Usage
   * [[Compiling with Visual Studio]]
   * [[Compiling with Code::Blocks]]
