@@ -1,3 +1,18 @@
+# Quick Shortcuts
+* [[Getting Started]]
+* Core Classes
+  * [[olc::PixelGameEngine]]
+  * [[olc::Pixel]]
+  * [[olc::Sprite]]
+  * [[olc::Decal]]
+  * [[olc::ResourcePack]]
+  * [[olc::vf2d]] (and olc::vi2d)
+* Platform Specific Usage
+  * [[Compiling with Visual Studio]]
+  * [[Compiling with Code::Blocks]]
+  * [[Compiling on Linux]]
+  * [[Compiling on Mac]]
+
 # What is it?
 The olcPixelGameEngine is a single-file prototyping and game-engine framework created in C++. It is cross platform, compiling on Windows via Visual Studio and Code::Blocks, and on Linux with a modern g++. On Windows platforms it has no external dependencies outside those that come as standard with popular IDEs. On Linux, it relies on a couple which again, would typically come as standard. I created this tool due to the success of the olcConsoleGameEngine, and it draws heavily from that user experience. In fact, code written with olcConsoleGameEngine is trivially portable to olcPixelGameEngine.
 
@@ -91,22 +106,6 @@ YES! It is released under the OLC-3 license. This is very similar to the BSD lic
 * Mouse input
 * Single file solution
 * Support for extensions (tba)
-
-# Documentation
-* [[Getting Started]]
-* Core Classes
-  * [[olc::PixelGameEngine]]
-  * [[olc::Pixel]]
-  * [[olc::Sprite]]
-  * [[olc::Decal]]
-  * [[olc::ResourcePack]]
-  * [[olc::vf2d]] (and olc::vi2d)
-* Platform Specific Usage
-  * [[Compiling with Visual Studio]]
-  * [[Compiling with Code::Blocks]]
-  * [[Compiling on Linux]]
-  * [[Compiling on Mac]]
-
 
 
 
