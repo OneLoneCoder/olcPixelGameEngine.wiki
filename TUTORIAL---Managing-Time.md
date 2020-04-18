@@ -17,7 +17,7 @@ if (GetKey(olc::Key::RIGHT).bHeld) fBatPos += fBatSpeed;
 
 And it looked OK, **BUT** this approach sucks!
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_001.png)
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_03_001.gif)
 
 Notice that the frame rate is not stable. Your PC is doing lots of other things as well as running the game, and this means your game does not get a consistent amount of CPU time over a given time period. If we move the bat by a fixed amount per frame, then the perceived speed of the bat entirely depends on the frame rate of the game. Imagine we added a really fancy explosion effect that required hundreds of drawings, the frame rate would decrease, and the bat would appear to move slower than normal. This is called "lag" and was present in most early video games. Lag should be avoided at all costs, because it ruins the "immersion" for the player - all of a sudden, the game does not behave the way the player expects it too.
 
@@ -95,5 +95,134 @@ For our BreakOut clone, I'm going to keep things simple and assume that multiply
 
 Let's add ball movement and collisions with the arena and boundary, turning this into a simple but playable game.
 
+I've added an [[olc::vf2d]] called vBallVel, which represents the velocity vector of the ball, and added the following code to OnUserUpdate():
 
+```cpp
+// Handle User Input
+if (GetKey(olc::Key::LEFT).bHeld) fBatPos -= fBatSpeed * fElapsedTime;
+if (GetKey(olc::Key::RIGHT).bHeld) fBatPos += fBatSpeed * fElapsedTime;
 
+if (fBatPos < 11.0f) fBatPos = 11.0f;
+if (fBatPos + fBatWidth > float(ScreenWidth()) - 10.0f) fBatPos = float(ScreenWidth()) - 10.0f - fBatWidth;
+
+// Update Ball
+vBall += vBallVel * fElapsedTime;
+
+// Really crude arena detection - this approach sucks
+if (vBall.y <= 10.0f) vBallVel.y *= -1.0f;
+if (vBall.x <= 10.0f) vBallVel.x *= -1.0f;
+if (vBall.x >= float(ScreenWidth()) - 10.0f) vBallVel.x *= -1.0f;
+
+// Check Bat
+if (vBall.y >= (float(ScreenHeight()) - 20.0f) && (vBall.x > fBatPos) && (vBall.x < fBatPos + fBatWidth))
+	vBallVel.y *= -1.0f;
+			
+// Check if ball has gone off screen
+if (vBall.y > ScreenHeight()) 
+{
+	// Reset ball location
+	vBall = { 200.0f, 200.0f };
+	// Choose Random direction
+	float fAngle = (float(rand()) / float(RAND_MAX)) * 2.0f * 3.14159f;
+	vBallVel = { 300.0f * cos(fAngle), 300.0f * sin(fAngle) };
+}
+```
+
+This checks the balls (x, y) position against the arena boundaries. If it has gone beyond them, the velocity of the ball, in the opposite access is flipped. This only works for axis-aligned collision boundaries. Fortunately, in BreakOut all collision boundaries are axis aligned, so we can cheat like this.
+
+If the ball is at the same level as the bat, then the x coordinate is checked to see if it lies with the bat's space horizontally, if it does the y velocity is flipped. If the ball has gone off the bottom of the screen, its position is reset, and a random direction is chosen for its velocity.
+
+![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_03_002.gif)
+
+**THIS APPROACH ALSO SUCKS!**
+Why? Firstly it only uses the ball center, so the ball can overlap the boundaries, which looks bad. Secondly, the center of the ball has passed the boundary. Lets assume it hits a vertical boundary at a really shallow angle. The x velocity is really small. We flip it, but it could be that it's so small, it's not enough to enter the arena again, meaning on the next frame it's still technically beyond the boundary, and thus its velocity is flipped again, and this will keep happening, causing the ball to just jitter vertically along the edge boundary - i.e. it never gets out of collision. The same applies to the bat too. Thirdly, it's inaccurate! Over a given frame duration, for a fixed velocity, the ball should travel a fixed distance, yet the collision can occur between successive ball locations. To overcome this we need to start using some geometry - you can check out my "Programming Balls!" video series where I detail the maths required, but for this example tutorial we will approach things differently. Because...
+
+Up until this point, everything has been a lie! (mwa ha ha). Well sort of. I wanted to introduce basic drawing and user input routines because they are essential. However our BreakOut clone is going to structure things slightly differently, and we are going to start using sprites! 
+
+Here is the complete final code for what we have so far anyway...
+
+```cpp
+#define OLC_PGE_APPLICATION
+#include "olcPixelGameEngine.h"
+
+class BreakOut : public olc::PixelGameEngine
+{
+public:
+	BreakOut()
+	{
+		sAppName = "TUTORIAL - BreakOut Clone";
+	}
+
+private:
+	float fBatPos = 20.0f;
+	float fBatWidth = 40.0f;
+
+	olc::vf2d vBall = { 200.0f, 200.0f };
+	olc::vf2d vBallVel = { 200.0f, -100.0f };
+	float fBatSpeed = 250.0f;
+	float fBallRadius = 5.0f;
+
+public:
+	bool OnUserCreate() override
+	{
+		srand(100);
+		return true;
+	}
+
+	bool OnUserUpdate(float fElapsedTime) override
+	{
+		// Handle User Input
+		if (GetKey(olc::Key::LEFT).bHeld) fBatPos -= fBatSpeed * fElapsedTime;
+		if (GetKey(olc::Key::RIGHT).bHeld) fBatPos += fBatSpeed * fElapsedTime;
+
+		if (fBatPos < 11.0f) fBatPos = 11.0f;
+		if (fBatPos + fBatWidth > float(ScreenWidth()) - 10.0f) fBatPos = float(ScreenWidth()) - 10.0f - fBatWidth;
+
+		// Update Ball
+		vBall += vBallVel * fElapsedTime;
+
+		// Really crude arena detection - this approach sucks
+		if (vBall.y <= 10.0f) vBallVel.y *= -1.0f;
+		if (vBall.x <= 10.0f) vBallVel.x *= -1.0f;
+		if (vBall.x >= float(ScreenWidth()) - 10.0f) vBallVel.x *= -1.0f;
+
+		// Check Bat
+		if (vBall.y >= (float(ScreenHeight()) - 20.0f) && (vBall.x > fBatPos) && (vBall.x < fBatPos + fBatWidth))
+			vBallVel.y *= -1.0f;
+			
+
+		// Check if ball has gone off screen
+		if (vBall.y > ScreenHeight()) 
+		{
+			// Reset ball location
+			vBall = { 200.0f, 200.0f };
+			// Choose Random direction
+			float fAngle = (float(rand()) / float(RAND_MAX)) * 2.0f * 3.14159f;
+			vBallVel = { 300.0f * cos(fAngle), 300.0f * sin(fAngle) };
+		}
+
+		// Erase previous frame
+		Clear(olc::DARK_BLUE);
+
+		// Draw Boundary
+		DrawLine(10, 10, ScreenWidth() - 10, 10, olc::YELLOW);
+		DrawLine(10, 10, 10, ScreenHeight() - 10, olc::YELLOW);
+		DrawLine(ScreenWidth() - 10, 10, ScreenWidth() - 10, ScreenHeight() - 10, olc::YELLOW);
+
+		// Draw Bat
+		FillRect(int(fBatPos), ScreenHeight() - 20, int(fBatWidth), 10, olc::GREEN);
+
+		// Draw Ball
+		FillCircle(vBall, int(fBallRadius), olc::CYAN);
+		return true;
+	}
+};
+
+int main()
+{
+	BreakOut demo;
+	if (demo.Construct(512, 480, 2, 2))
+		demo.Start();
+	return 0;
+}
+```
