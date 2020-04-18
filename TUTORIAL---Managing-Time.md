@@ -91,3 +91,9 @@ In the above example we accumulate each frames fElapsedTime until we've reached 
 _NOTE: There is a risk with this approach that user input events can be missed. This will need to be managed on a case-by-case basis, so just be aware of it._
 ***
 
+For our BreakOut clone, I'm going to keep things simple and assume that multiplying by fElapsedTime will be fine in our physics integrations. I use this technique in pretty much everything I make with the [[olc::PixelGameEngine]] and it's served me well so far.
+
+Let's add ball movement and collisions with the arena and boundary, turning this into a simple but playable game.
+
+
+
