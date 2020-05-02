@@ -154,7 +154,7 @@ for (int y = 0; y < 30; y++)
 		}
 	}
 }
-```cpp
+```
 
 We'll now need to add the other blocks to the play field. I do this in the nested for loops in OnUserCreate(). If you want different levels, you could store different layouts in a file and read them in, you could store the play fields as strings in the code, whatever suits your needs. For this tutorial - I'll just hardcode in the pattern.
 
