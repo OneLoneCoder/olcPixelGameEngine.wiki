@@ -15,7 +15,7 @@ private:
     std::unique_ptr<int[]> blocks;
 ```
 
-To the private variables of the class, I've added a 2D vector which represents the size in pixels of one tile - vBlockSize, in this case it will be 16x16 pixels. Ive also added a pointer to an array of integers. Each tile in the grid will store an integer value. The different values will inform us of what to draw at that location.
+To the private variables of the class, I've added a 2D vector which represents the size in pixels of one tile - vBlockSize, in this case it will be 16x16 pixels. I've also added a pointer to an array of integers. Each tile in the grid will store an integer value. The different values will inform us of what to draw at that location.
 
 ```cpp
 bool OnUserCreate() override
@@ -154,6 +154,7 @@ for (int y = 0; y < 30; y++)
 		}
 	}
 }
+```cpp
 
 We'll now need to add the other blocks to the play field. I do this in the nested for loops in OnUserCreate(). If you want different levels, you could store different layouts in a file and read them in, you could store the play fields as strings in the code, whatever suits your needs. For this tutorial - I'll just hardcode in the pattern.
 
@@ -211,7 +212,7 @@ for (int y = 0; y < 30; y++)
 SetPixelMode(olc::Pixel::NORMAL); // Draw all pixels
 ```
 
-Notice that the tiles are sandwiched between SetPixelMode() calls.
+Notice that the DrawPartialSprite() functions are sandwiched between SetPixelMode() calls.
 
 ![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_04_004.png)
 
