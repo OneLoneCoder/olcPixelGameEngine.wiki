@@ -1,4 +1,4 @@
-If your project has multiple files, it's simple to effectively use the Pixel Game Engine.
+If your project has multiple files, it's simple to effectively use the [[olc::PixelGameEngine]].
 
 Firstly, create an `olcPixelGameEngine.cpp` file in the same directory as the `olcPixelGameEngine.h`, with the following contents:
 
@@ -7,11 +7,11 @@ Firstly, create an `olcPixelGameEngine.cpp` file in the same directory as the `o
 #include "olcPixelGameEngine.h"
 ```
 
-Once this file has been created, you only need to `#include "olcPixelGameEngine.h"` anywhere you want to reference the Pixel Game Engine.
+Once this file has been created, you only need to `#include "olcPixelGameEngine.h"` anywhere you want to reference the [[olc::PixelGameEngine]].
 
-## Accessing Pixel Game Engine methods in other classes
+## Accessing [[olc::PixelGameEngine]] methods in other classes
 
-There should only ever be one instance of the Pixel Game Engine in your game, which means it might not be immediately obvious how to use PGE methods in classes other than your main game class.
+There should only ever be one instance of the [[olc::PixelGameEngine]] in your game, which means it might not be immediately obvious how to use PGE methods in classes other than your main game class.
 
 For example, if you have `Game` as your PGE-derived class, which has a `Ball` object as a member, it might look something like this:
 
@@ -61,7 +61,7 @@ public:
 }
 ```
 
-It makes sense that you might want the `Ball` class to handle drawing itself. You'll probably want to use the `FillCircle` method from the PGE.
+It makes sense that you might want the `Ball` class to handle drawing itself. You'll probably want to use the `FillCircle` method from the [[olc::PixelGameEngine]].
 
 The recommended way to deal with this is to pass a pointer to your PGE-derived class into the `Ball::Draw()` method. When we do this, the `Ball` class will look something like:
 
@@ -94,4 +94,4 @@ bool OnUserUpdate(float fElapsedTime) override
 }
 ```
 
-That's all there is to it! Just remember to `#include "olcPixelGameEngine.h"` in any file where you use a PGE method!
+That's all there is to it! Just remember to `#include "olcPixelGameEngine.h"` in any file where you use an [[olc::PixelGameEngine]] method!
