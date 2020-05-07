@@ -8,7 +8,7 @@ Rearranging for distance:
 
 _distance = speed * time_
 
-Therefore we know we should move an object X pixels, if we know the speed of it, and how much time has passed. One way to know how much time has passed is to assume that each frame presented represents a fixed time-step, so let's say 0.01 seconds. If it is always assumes 0.01s has passed each frame, then you can hard-code values in. We did this in the previous tutorial for moving the bat:
+Therefore we know we should move an object X pixels, if we know the speed of it, and how much time has passed. One way to know how much time has passed is to assume that each frame presented represents a fixed time-step, so let's say 0.01 seconds. If it is always assumed 0.01s has passed each frame, then you can hard-code values in. We did this in the previous tutorial for moving the bat:
 
 ```cpp
 if (GetKey(olc::Key::LEFT).bHeld) fBatPos -= fBatSpeed;
