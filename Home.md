@@ -15,10 +15,11 @@
   2. [[TUTORIAL - User Input]]
   3. [[TUTORIAL - Managing Time]]
   4. [[TUTORIAL - Sprites]]
-  5. [[TUTORIAL - Decals]]
-  6. [[TUTORIAL - Layers]]
-  7. [[TUTORIAL - Resource Packs]]
-  8. [[TUTORIAL - Advanced General Techniques]]
+  5. [[TUTORIAL - Better Collisions]]
+  6. [[TUTORIAL - Decals]]
+  7. [[TUTORIAL - Layers]]
+  8. [[TUTORIAL - Resource Packs]]
+  9. [[TUTORIAL - Advanced General Techniques]]
 * Core Classes
   * [[olc::PixelGameEngine]] - The primary engine functions and drawing routines
   * [[olc::Pixel]] - A single representation of colour
