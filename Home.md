@@ -28,7 +28,7 @@
   * [[olc::vf2d]] (and olc::vi2d) - A built in 2D Vector type
 * Platform Specific Usage
   * [[Compiling with Visual Studio]]
-  * [[Compiling with Windows with Other Compilers]] - Code::Blocks, MinGW
+  * [[Compiling on Windows with Other Compilers]] - Code::Blocks, MinGW
   * [[Compiling on Linux]]
   * [[Compiling on Mac]]
 
