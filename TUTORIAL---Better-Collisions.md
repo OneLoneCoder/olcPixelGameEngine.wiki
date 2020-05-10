@@ -1,8 +1,8 @@
 Since we have adjusted the game to use tiles, our game space (or "world space") no longer operates in "screen space". This is an important concept, and is used frequently during game development.
 
-World space is where all of our collisions, game objects and simulations live and exist. Screen space is how world space is visualised. Keeping them distinct offers several advantages. For our simple break out clone, having the tiles occupy a 1.0 x 1.0 region of world space, makes it very easy to determine which array location they exist in (we simply cast the position form floating point, to an integer). Also, we can in principle change the size of the screen, we don't need to adjust anything in our world space to compensate.
+World space is where all of our collisions, game objects and simulations live and exist. Screen space is how world space is visualised. Keeping them distinct offers several advantages. For our simple break out clone, having the tiles occupy a 1.0 x 1.0 region of world space, makes it very easy to determine which array location they exist in (we simply cast the position from floating point, to an integer). Also, we can in principle change the size of the screen, we don't need to adjust anything in our world space to compensate.
 
-To implement collision detection now, II'm going to assume, our ball is actually a rectangle. For our purposes, this is a sufficient approximation, as all of the collision boundaries are going to be ax-s-aligned, i.e. we have no collisions at angles. Therefore, we can check the four sides of the ball rectangle, to see if they are in collision with the tiles in our array.
+To implement collision detection now, I'm going to assume, our ball is actually a rectangle. For our purposes, this is a sufficient approximation, as all of the collision boundaries are going to be axis-aligned, i.e. we have no collisions at angles. Therefore, we can check the four sides of the ball rectangle, to see if they are in collision with the tiles in our array.
 
 ```cpp
 olc::vf2d vBallPos = { 0.0f, 0.0f };
