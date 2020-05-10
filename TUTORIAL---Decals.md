@@ -161,8 +161,11 @@ The first argument is th elocation in screen space where the decal should be dra
 There are other decal drawing functions too:
 
 DrawDecal() - Just draws the decal, again it can be scaled and tinted.
+
 DrawPartialDecal() - Operates in the same way as DrawPartialSprite(), we can specify a source region of the decal to be drawn only, along with scaling and tinting.
+
 DrawWarpedDecal() - This is a fun one, and allows us to stretch the decal by specifying where in screen space the four corners of it should be.
+
 DrawStringDecal() - Included for completeness here, but it allows us to draw text very quickly to the screen, scaled and tinted too.
 
 At this point, our game is still capable of playing itself, so we can test how the explosions look. You may want to tailor the number of fragments, and velocities to suit what you think looks best, but as the clip below shows, rendering many fragments barely affects our performance - and looks really cool!
