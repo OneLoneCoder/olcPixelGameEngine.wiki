@@ -17,9 +17,10 @@
   4. [[TUTORIAL - Sprites]]
   5. [[TUTORIAL - Better Collisions]]
   6. [[TUTORIAL - Decals]]
-  7. [[TUTORIAL - Layers]]
-  8. [[TUTORIAL - Resource Packs]]
-  9. [[TUTORIAL - Advanced General Techniques]]
+  7. [[TUTORIAL - Requiring Player Skill]]
+  8. [[TUTORIAL - Layers]]
+  9. [[TUTORIAL - Resource Packs]]
+  10. [[TUTORIAL - Advanced General Techniques]]
 * Core Classes
   * [[olc::PixelGameEngine]] - The primary engine functions and drawing routines
   * [[olc::Pixel]] - A single representation of colour
