@@ -10,6 +10,15 @@ sudo apt update
 
 sudo apt install build-essential libglu1-mesa-dev libpng-dev
 ```
+### Arch Linux
+
+Update and install the compiler, related build tools, and libraries required to build PixelGameEngine applications.
+```
+sudo pacman -Sy
+
+sudo pacman -S gcc glibc libpng mesa
+```
+
 ### More Linux distros
 
 Placeholder for more instructions for more Linux distros
