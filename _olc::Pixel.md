@@ -105,67 +105,67 @@ Constructs a custom pixel from a 32-bit word in the format 0xAABBGGRR.
 ***
 
 ```cpp
-olc::Pixel::bool   operator ==(const Pixel& p) const
+bool olc::Pixel::operator ==(const Pixel& p) const
 ```
 Compares if two pixels are equal in colour.
 ***
 
 ```cpp
-olc::Pixel::bool   operator !=(const Pixel& p) const
+bool olc::Pixel::operator !=(const Pixel& p) const
 ```
 Compares if two pixels are not equal in colour.
 ***
 
 ```cpp
-olc::Pixel::Pixel  operator * (const float i) const
+olc::Pixel olc::Pixel::operator * (const float i) const
 ```
 Scales a pixel via multiplication by factor i, producing a new pixel. Colour components will be clamped between 0 and 255. For example, multiplying by 1.5 will typically lighten the pixel, whereas multiplying by 0.5 will darken the pixel. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel  operator / (const float i) const
+olc::Pixel olc::Pixel::operator / (const float i) const
 ```
 Scales a pixel via division by factor i, producing a new pixel. Colour components will be clamped between 0 and 255. For example, dividing by 1.5 will typically darken the pixel, whereas dividing by 0.5 will lighten the pixel. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel& operator *=(const float i)
+olc::Pixel& olc::Pixel::operator *=(const float i)
 ```
 Scales the pixel via multiplication by factor i. Colour components will be clamped between 0 and 255. For example, multiplying by 1.5 will typically lighten the pixel, whereas multiplying by 0.5 will darken the pixel. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel& operator /=(const float i)
+olc::Pixel& olc::Pixel::operator /=(const float i)
 ```
 Scales the pixel via division by factor i. Colour components will be clamped between 0 and 255. For example, dividing by 1.5 will typically darken the pixel, whereas dividing by 0.5 will lighten the pixel. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel  operator + (const Pixel& p) const
+olc::Pixel olc::Pixel::operator + (const Pixel& p) const
 ```
 Adds two pixels, returning a new pixel. Colour components will be clamped between 0 and 255. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel  operator - (const Pixel& p) const
+olc::Pixel olc::Pixel::operator - (const Pixel& p) const
 ```
 Subtracts two pixels, returning a new pixel. Colour components will be clamped between 0 and 255. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel& operator +=(const Pixel& p)
+olc::Pixel& olc::Pixel::operator +=(const Pixel& p)
 ```
 Adds a pixel to this pixel. Colour components will be clamped between 0 and 255. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel& operator -=(const Pixel& p)
+olc::Pixel& olc::Pixel::operator -=(const Pixel& p)
 ```
 Subtracts a pixel from this pixel. Colour components will be clamped between 0 and 255. Alpha component is not affected.
 ***
 
 ```cpp
-olc::Pixel::Pixel  inv() const
+olc::Pixel olc::Pixel::inv() const
 ```
 Inverts a pixel, producing a new pixel. Each colour component will be subtracted from 255 producing the "negative" colour. Alpha component is not affected.
 ***
