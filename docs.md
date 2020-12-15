@@ -59,6 +59,7 @@ olc::PixelGameEngine has its roots in the older days of programming, where you c
   * Linux, ChromeOS, Raspberry Pi
   * Apple Mac
   * Even ports to PSP and Switch have been implemented!
+* Asset management and packaging tools
 
 # Hello World
 ```cpp
