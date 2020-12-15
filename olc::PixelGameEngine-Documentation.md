@@ -1,12 +1,12 @@
 # Primary Documentation
 These classes provide all of the user functionality, and form the basis of PGE applications.
-* [[olc::PixelGameEngine]] - The core engine class, drawing routines, user input and window manipulation
-* [[olc::Pixel]] - Class representing a single pixel
-* [[olc::Vector2D]] - A geometric 2D vector class
-* [[olc::Sprite]] - Class representing imagery stored in system RAM
-* [[olc::Decal]] - Class representing imagery stored in graphics RAM
-* [[olc::Renderable]] - Class providing convenient managing of sprites and decals
-* [[olc::ResourcePack]] - Class representing packed asset data
+* [[_olc::PixelGameEngine]] - The core engine class, drawing routines, user input and window manipulation
+* [[_olc::Pixel]] - Class representing a single pixel
+* [[_olc::Vector2D]] - A geometric 2D vector class
+* [[_olc::Sprite]] - Class representing imagery stored in system RAM
+* [[_olc::Decal]] - Class representing imagery stored in graphics RAM
+* [[_olc::Renderable]] - Class providing convenient managing of sprites and decals
+* [[_olc::ResourcePack]] - Class representing packed asset data
 
 # Secondary Documentation
 * Setup & Compiling
