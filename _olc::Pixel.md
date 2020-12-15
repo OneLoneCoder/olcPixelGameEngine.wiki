@@ -180,3 +180,15 @@ Constructs a regular pixel by specifying normalised components, where 0 is fully
 olc::Pixel olc::PixelLerp(const olc::Pixel& p1, const olc::Pixel& p2, float t)
 ```
 Constructs a pixel that is in between two other pixels in RGB space, so if p1 were black, and p2 were white, if t = 0, the returned pixel would be black; if t = 0.5, it would be grey; if t = 1.0 it would be white.
+
+### Example
+```cpp
+for(int x = 0; x < 10; x++)
+{
+    olc::Pixel p = olc::PixelLerp(olc::BLACK, olc::WHITE, float(x) / 10.0f);
+    Draw(x, 10, p);
+}
+```
+
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/olcPixelLerp_Example.png)
+***
