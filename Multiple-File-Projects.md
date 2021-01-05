@@ -63,7 +63,7 @@ public:
 
 It makes sense that you might want the `Ball` class to handle drawing itself. You'll probably want to use the `FillCircle` method from the [[olc::PixelGameEngine]].
 
-The recommended way to deal with this is to pass a pointer to your PGE-derived class into the `Ball::Draw()` method. When we do this, the `Ball` class will look something like:
+The recommended way to deal with this is to pass a pointer to your PGE-derived class into the `Ball::DrawSelf()` method. When we do this, the `Ball` class will look something like:
 
 ```cpp
 class Ball
