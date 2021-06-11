@@ -19,6 +19,14 @@ sudo pacman -Sy
 sudo pacman -S gcc glibc libpng mesa
 ```
 
+### Fedora 34
+
+Install development tools, libraries, and C++
+```
+sudo dnf groupinstall "Development Tools" "Development Libraries"
+sudo dnf install glew-devel SDL2-devel SDL2_image-devel glm-devel freetype-devel
+sudo dnf install gcc-c++
+```
 
 ### More Linux Distributions
 
