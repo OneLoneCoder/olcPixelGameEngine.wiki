@@ -24,8 +24,7 @@ sudo pacman -S gcc glibc libpng mesa
 Install development tools, libraries, and C++
 ```
 sudo dnf groupinstall "Development Tools" "Development Libraries"
-sudo dnf install glew-devel SDL2-devel SDL2_image-devel glm-devel freetype-devel
-sudo dnf install gcc-c++
+sudo dnf install gcc-c++ glew-devel glm-devel libpng-devel
 ```
 
 ### More Linux Distributions
