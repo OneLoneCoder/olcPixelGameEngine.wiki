@@ -45,7 +45,7 @@ _HINT: If you are not familiar with classes and inheritence, dont worry! For now
 
 Let's compile and run the program so far...
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_001.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_001.png)
 
 ...well, perhaps understandably, it's not very interesting. What we see is a window of the specified size, but the contents are all black. This is because we don't draw anything right now, and by default the screen is set to show black pixels.
 
@@ -85,15 +85,15 @@ bool OnUserUpdate(float fElapsedTime) override
 
 Let's compile and run again to take a look.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_002.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_002.png)
 
 Well that looks ok! But lets just observe the frame rate. You may have notice it drop dramatically. This is expected because now we are giving the engine some work to do each frame, therefore each frame takes longer to complete, thus the frame rate decreases. Don't worry about it too much, but there may be something worth checking. Are you building and running your application in "Release" mode? C++ compilers have the option to produce debuggable code (which runs slower) or releasable code (which runs faster). In Visual Studio, change this "Debug" to "Release"...
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_003.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_003.png)
 
 ...and compile and run again.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_004.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_004.png)
 
 Just something to be aware of. Non Visual Studio compilers may require specific flags setting to achieve the same result, so consult the manual for the tools you are using.
 
@@ -140,7 +140,7 @@ bool OnUserUpdate(float fElapsedTime) override
 
 The first two parameters specify the (x, y) position of the top left of the rectangle. The second two parameters specify the width and height (w, h) of the rectangle. Note, that my bat position and width are stored as floating point types, and we'll see why in the next tutorial. The drawing functions expect integer type arguments. If you can live with a few warnings you can use the floating point variables directly, but to keep the compiler happy I've cast the floating point types to integer types. Also notice that I've used ScreenHeight() again to position the bat along the bottom of the screen.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_005.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_005.png)
 
 We've a boundary, a bat, it's time to add a ball. Since the ball is going to move in two dimensions around the screen, i'm going to represent its position with the [[olc::vf2d]] vector type.
 
@@ -179,6 +179,6 @@ bool OnUserUpdate(float fElapsedTime) override
 
 Here I've specified that a filled in circle is draw with its center at vBall, with a radius of 5 pixels, and coloured it with cyan.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_01_006.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/tree/main/WikiPics/BreakOutTutorialPics/Tutorial_01_006.png)
 
 At this point I encourage you to experiment with drawing different shapes. You can draw individual pixels, lines, circles, rectangles and triangles, either just the outline or filled in, in any colour you want. In the next tutorial, we'll add movement to the bat and the ball.
