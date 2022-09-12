@@ -57,11 +57,11 @@ for (int y = 0; y < 30; y++)
 ```
 I've gone and removed all of our previous code, and replaced it with these two nested for loops, that draw each tile. Right now all we have are empty tiles, or boundary tiles, which get drawn as filled in white rectangles.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_04_001.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_04_001.png)
 
 As you can see, we have now constructed the play field out of tiles. The filled in white rectangles are functional but not very pretty. Let's replace them with sprites. You are going to need some sprites, either you draw them yourself with an art tool, or download ready made ones. This is the one I am using:
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/tut_tile.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/tut_tile.png)
 
 It's pretty small at 16x16 pixels, but dont forget if you want the pixelated look (and that's optional) you will have specified a larger pixel size when you called the Construct() function. This will have the effect of enlarging the sprite.
 
@@ -120,11 +120,11 @@ for (int y = 0; y < 30; y++)
 }
 ```
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_04_002.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_04_002.png)
 
 I think already it's clear that bringing in imagery to the application starts to make a real difference. This is why sprites are important! We could go ahead and create separate sprite files for all the other block types, however, this can be a bit fiddly for the artist. Sometimes you want to have a bunch of sprites in one image file, so you can work on them together. This is known as a "sprite sheet" or sometimes a "texture atlas". Fortunately, the [[olc::PixelGameEngine]] can handle these too. Here is my combines sprite sheet with 4 types of tile. Notice the coloured ones have a transparent center? This will make it look nicer later.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/tut_tiles.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/tut_tiles.png)
 
 Lets load this file instead, and update our drawing code to use the DrawPartialSprite() function. This allows us to specify a source rectangle within a given sprite. the [[olc::PixelGameEngine]] will cut out that rectangle, and draw it as if it were a single sprite. This source rectangle is described by the last two arguments shown here, I know my tiles are vBlockSize, so I can specify a top left coordinate of the tile in multiples of vBlockSize. This is just for convenience - you can specify any coordinate you want.
 
@@ -178,7 +178,7 @@ for (int y = 0; y < 30; y++)
 }
 ```
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_04_003.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_04_003.png)
 
 So that's starting to look almost like a simple game now! But, notice something isn't quite right? Our coloured tiles have black centers. Here we need to think about transparency. By default, the [[olc::PixelGameEngine]] does not use transparency, but provides two drawing modes to deal with different types of transparency. If your sprite has varying degrees of translucency, then you will need to enable full alpha blending mode. This is an expensive mode to operate within, as it requires a number of calculations per pixel when drawing, however it will blend the sprites accurately, and can look really cool. Most of the time, your sprites will have binary transparency, which can act like a mask, i.e. either draw the pixel or don't. This is very quick, and doesn't require additional calculations. You can select between these modes using the SetPixelMode() function. NOTE: If you do enable transparency, make sure you disable it when you are done drawing sprites (or any pixels) that don't require transparency. Setting the pixel mode will affect ALL subsequent draw calls.
 
@@ -214,7 +214,7 @@ SetPixelMode(olc::Pixel::NORMAL); // Draw all pixels
 
 Notice that the DrawPartialSprite() functions are sandwiched between SetPixelMode() calls.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_04_004.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_04_004.png)
 
 And that's it for sprites, pretty simple stuff! As you play about with sprites, you'll notice there are additional arguments you can supply to the DrawSprite() and DrawPartialSprite() functions. These allow you to flip/mirror the sprite horizontally/vertically/both and enlarge the sprite by "integer scaling". This approach means 1 sprite pixel will become N pixels in game. You cannot shrink sprites (though more on that later).
 
