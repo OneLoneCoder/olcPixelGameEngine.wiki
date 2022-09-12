@@ -14,7 +14,7 @@ Let's add an explosion effect each time the ball hits a tile! When a tile is "hi
 
 Since I anticipate there being many fragments, and I want them to change in transparency, rotate, change colour, and I don't want them permanently drawn into the scene, they make an ideal candidate to be draw using a decal. I only need one sprite for a fragment, and its this really tiny 8x8 one:
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/tut_fragment.png)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/tut_fragment.png)
 
 Note that it's black and white. This is a design choice, as I'm going to let the GPU colour it for me. You can of course have any colours you want.
 
@@ -170,7 +170,7 @@ DrawStringDecal() - Included for completeness here, but it allows us to draw tex
 
 At this point, our game is still capable of playing itself, so we can test how the explosions look. You may want to tailor the number of fragments, and velocities to suit what you think looks best, but as the clip below shows, rendering many fragments barely affects our performance - and looks really cool!
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_06_001.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_06_001.gif)
 
 Note the gif is much lower frame rate than the game, which makes it look a bit slow, however the game runs very smoothly.
 
