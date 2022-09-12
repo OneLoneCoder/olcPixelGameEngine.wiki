@@ -107,7 +107,7 @@ FillCircle(vBallPos * vBlockSize, fBallRadius, olc::CYAN);
 
 Since we added an artificial floor, the game can effectively play itself and we can evaluate the performance of the collision detection.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_05_001.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_05_001.gif)
 
 These collisions are by no means perfect, but they are sufficient for this game. Game design is often about compromising. The take home message from this tutorial is that we update the state of the game in world space, and convert a part of that world into screen space for viewing. In the next tutorial we will introduce [[olc::Decal]] which provides a great deal of graphics horsepower to add flare and special FX to the game. Here is the full code so far:
 
