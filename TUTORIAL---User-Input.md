@@ -23,7 +23,7 @@ bool OnUserUpdate(float fElapsedTime) override
 
 Here, I call the **GetKey()** function, passing along a specific olc::Key identifier, and if the returned [[olc::HWButton]] structure's bHeld flag is true, I'll increment or decrement the bat's position accordingly. After that I constrain the bats position to the width of the playing area, so the bat does not leave the arena.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_02_001.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_02_001.gif)
 
 Well it works, kind of... It's very fast. And this is to be expected! The application is running at about 4000 frames per second, and each frame we change the bat's position by one whole pixel. Since the arena is about 500 pixels wide, it only takes 0.125 seconds to move across the whole area. This is why I declared the bat's position as a float. We need to move things in "sub-pixels". I'll add in another variable "fBatSpeed" and adjust the input handling code.
 
@@ -50,7 +50,7 @@ public:
 
 And this is important! Our objects in the game world can quite happily have floating point position values, when we draw them, they will be automatically aligned to the nearest valid pixel. The [[olc::PixelGameEngine]] won't do any fancy anti-aliasing or blurring if trying to draw at locations in between pixels.
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_02_002.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_02_002.gif)
 
 However! This way of moving things is crude, and prone to a problem we will look at in the next tutorial. For now it's good enough though, the bat moves (somewhat) consistently along the bottom of the arena.
 
@@ -72,7 +72,7 @@ bool OnUserUpdate(float fElapsedTime) override
     }
 ```
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_02_003.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_02_003.gif)
 
 It is also possible to respond to the mouse scroll wheel. To demonstrate this, I'll adjust the ball's radius depending on whether or not the mouse wheel is scrolled up or down. The **GetMouseWheel()** function returns positive or negative values depending on how much it was scrolled that frame. I've added a variable "fBallRadius" which is adjusted depending on the scroll wheel being moved.
 
@@ -148,6 +148,6 @@ int main()
 }
 ```
 
-![](https://github.com/OneLoneCoder/olcPixelGameEngine/blob/master/WikiPics/BreakOutTutorialPics/Tutorial_02_004.gif)
+![](https://github.com/OneLoneCoder/olcPGE_Docs/blob/main/WikiPics/BreakOutTutorialPics/Tutorial_02_004.gif)
 
 In the next tutorial, we'll add ball movement and examine how you should handle "time" in your games.
